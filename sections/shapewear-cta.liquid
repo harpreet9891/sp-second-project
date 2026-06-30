@@ -1,0 +1,119 @@
+<section
+  class="final-cta"
+  style="
+    --cta-bg: {% if section.settings.cta_bg_image %}
+      url({{ section.settings.cta_bg_image | image_url }})
+    {% else %}
+      url({{ 'hero-image.jpg' | asset_url }})
+    {% endif %};
+    --cta-text: {{ section.settings.cta_text_color }};
+    --cta-btn-bg: {{ section.settings.cta_btn_bg_color }};
+    --cta-btn-text: {{ section.settings.cta_btn_text_color }};
+  "
+>
+
+  <div class="final-cta__overlay"></div>
+
+  <div class="final-cta__content">
+    {% if section.settings.kicker != blank %}
+      <p class="final-cta__kicker">{{ section.settings.kicker }}</p>
+    {% endif %}
+
+    <h2 class="final-cta__heading">
+      {{ section.settings.heading_line1 -}}
+      <br>
+      <span class="italic">{{ section.settings.heading_line2 }}</span>
+    </h2>
+
+    {% if section.settings.description != blank %}
+      <p class="final-cta__desc">{{ section.settings.description }}</p>
+    {% endif %}
+
+    {% if section.settings.button_text != blank %}
+      <a href="{{ section.settings.button_link }}" class="final-cta__btn">
+        {{ section.settings.button_text }}
+      </a>
+    {% endif %}
+
+    {% if section.settings.note != blank %}
+      <p class="final-cta__note">{{ section.settings.note }}</p>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Final CTA",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "cta_bg_image",
+      "label": "Background Image"
+    },
+     {
+      "type": "color",
+      "id": "cta_text_color",
+      "label": "Text Color",
+      "default": "#fff"
+    },
+    {
+      "type": "color",
+      "id": "cta_btn_bg_color",
+      "label": "Button Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "cta_btn_text_color",
+      "label": "Button Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker Text",
+      "default": "LIMITED RESTOCK"
+    },
+    {
+      "type": "text",
+      "id": "heading_line1",
+      "label": "Heading Line 1",
+      "default": "Wear it once."
+    },
+    {
+      "type": "text",
+      "id": "heading_line2",
+      "label": "Heading Line 2",
+      "default": "Reach for it forever."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Join 24,000+ women who quietly upgraded their everyday. Free shipping over $75 — most sizes shipping within 24 hours."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop the Sculpt Bodysuit — $58"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Bottom Note",
+      "default": "30-day returns · Secure checkout"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Final CTA"
+    }
+  ]
+}
+{% endschema %}

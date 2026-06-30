@@ -1,0 +1,150 @@
+<section
+  class="social-proof"
+  id="social-proof"
+  style="--reviews-text: {{ section.settings.text_color }};"
+>
+  <div class="page-width">
+    <!-- Top -->
+    <div class="social-proof__top">
+      <div class="social-proof__heading">
+        <p class="social-proof__label">{{ section.settings.label }}</p>
+        <h2>{{ section.settings.heading }}</h2>
+      </div>
+
+      <div class="social-proof__rating">
+        <div class="stars" aria-label="{{ section.settings.rating_value }} out of 5 stars">
+          <div class="reviews" aria-label="{{ section.settings.rating_value }} out of 5 stars">
+            {% assign review_stars = section.settings.rating_value %}
+            {% for i in (1..5) %}
+              {% if i <= review_stars %}
+                ★
+              {% else %}
+                ☆
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+        <div class="rating-with-reviews">
+          <strong>{{ section.settings.rating_value }} / 5</strong>
+          <span>{{ section.settings.review_count }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews -->
+    <div class="social-proof__grid">
+      {% for block in section.blocks %}
+        <div class="review-card" {{ block.shopify_attributes }}>
+          <!-- Dynamic Stars -->
+          <div class="review-stars" aria-label="{{ block.settings.star_rating }} out of 5 stars">
+            {% assign block_stars = block.settings.star_rating %}
+            {% for i in (1..5) %}
+              {% if i <= block_stars %}
+                ★
+              {% else %}
+                ☆
+              {% endif %}
+            {% endfor %}
+          </div>
+
+          <h3>{{ block.settings.title }}</h3>
+
+          <p class="review-text">{{ block.settings.review }}</p>
+
+          <div class="review-footer">
+            <h4>{{ block.settings.name }}</h4>
+            <span>{{ block.settings.badge }}</span>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Social Proof",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Section Label",
+      "default": "THE VERDICT"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "24,000+ women.\nOne quiet obsession."
+    },
+    {
+      "type": "range",
+      "id": "rating_value",
+      "label": "Top Rating Stars",
+      "min": 1,
+      "max": 5,
+      "step": 0.1,
+      "default": 5
+    },
+    {
+      "type": "text",
+      "id": "review_count",
+      "label": "Review Count",
+      "default": "2,841 reviews"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#000000"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review Card",
+      "settings": [
+        {
+          "type": "range",
+          "id": "star_rating",
+          "label": "Star Rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Review Title",
+          "default": "Finally — shapewear I forget I'm wearing."
+        },
+        {
+          "type": "textarea",
+          "id": "review",
+          "label": "Review Text",
+          "default": "I wore it under a silk slip dress to a wedding and danced for four hours. No rolling, no marks, no regrets."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Customer Name",
+          "default": "Maya R."
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge",
+          "default": "VERIFIED BUYER"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Social Proof",
+      "blocks": [{ "type": "review" }, { "type": "review" }, { "type": "review" }, { "type": "review" }]
+    }
+  ]
+}
+{% endschema %}

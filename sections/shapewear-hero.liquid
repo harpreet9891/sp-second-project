@@ -1,0 +1,157 @@
+<section
+  class="shapewear-hero"
+  style="
+    --hero-bg: {{ section.settings.hero_bg_color }};
+    --hero-text: {{ section.settings.text_color }};
+    --btn-bg: {{ section.settings.btn_bg_color }};
+    --btn-text: {{ section.settings.btn_text_color }};
+  "
+>
+  <div class="shapewear-hero__container page-width">
+    <!-- Image -->
+    <div class="shapewear-hero__media">
+      {% if section.settings.hero_image %}
+        <img
+          src="{{ section.settings.hero_image | image_url }}"
+          alt="{{ section.settings.heading }}"
+          loading="lazy"
+          width="1080"
+          height="1920"
+          class="shapewear-hero__image"
+        >
+      {% else %}
+        <img
+          src="{{ 'hero-image.jpg' | asset_url }}" 
+          alt="Default Hero Image"
+          loading="lazy"
+          width="1080"
+          height="1920"
+          class="shapewear-hero__image"
+        >
+      {% endif %}
+    </div>
+
+    <!-- Content -->
+    <div class="shapewear-hero__content">
+      {% if section.settings.hero_tagline != blank %}
+        <span class="shapewear-hero__tagline">
+          {{ section.settings.hero_tagline }}
+        </span>
+      {% endif %}
+
+      {% if section.settings.heading %}
+        <h1 class="shapewear-hero__heading">
+          {{ section.settings.heading }}
+        </h1>
+      {% endif %}
+
+      {% if section.settings.hero_description != blank %}
+        <p class="shapewear-hero__description">
+          {{ section.settings.hero_description }}
+        </p>
+      {% endif %}
+
+      <div class="shapewear-hero__actions">
+        {% if section.settings.primary_btn_text != blank %}
+          <a href="{{ section.settings.primary_btn_link }}" class="shapewear-hero__btn shapewear-hero__btn--primary">
+            {{ section.settings.primary_btn_text }}
+          </a>
+        {% endif %}
+
+        {% if section.settings.secondary_btn_text != blank %}
+          <a
+            href="{{ section.settings.secondary_btn_link }}"
+            class="shapewear-hero__btn shapewear-hero__btn--secondary"
+          >
+            {{ section.settings.secondary_btn_text }}
+          </a>
+        {% endif %}
+      </div>
+
+      <!-- Rating -->
+      <div class="shapewear-hero__rating">
+          <div class="shapewear-hero__stars" aria-label="{{ section.settings.rating }} out of 5 stars">
+            {% assign block_stars = section.settings.rating %}
+            {% for i in (1..5) %}
+              {% if i <= block_stars %}
+                <span class="shapewear-hero__star">★ </span>
+              {% else %}
+                <span class="shapewear-hero__star">☆</span>
+              {% endif %}
+            {% endfor %}
+            <span class="shapewear-hero__rating-value">{{ section.settings.rating }}</span>
+          </div>
+
+        <span class="shapewear-hero__rating-text">
+          {{ section.settings.rating_text }}
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shapewear Hero",
+  "settings": [
+    {
+      "type": "color",
+      "id": "hero_bg_color",
+      "label": "Background Color",
+      "default": "#F0EEE6"
+    },
+    { "type": "text", "id": "hero_tagline", "label": "Hero Tagline", "default": "New · The Sculpt Edit" },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<p>Confidence, engineered to <i>disappear.</i></p>"
+    },
+
+    {
+      "type": "textarea",
+      "id": "hero_description",
+      "label": "Hero Description",
+      "default": "Buttery-soft, second-skin shapewear that smooths every line — without squeezing the breath out of you."
+    },
+
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color",
+      "label": "Button Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+
+    { "type": "image_picker", "id": "hero_image", "label": "Hero Image" },
+
+    { "type": "text", "id": "primary_btn_text", "label": "Primary Button Text", "default": "Shop the Bodysuit — $58" },
+    { "type": "url", "id": "primary_btn_link", "label": "Primary Button Link" },
+
+    { "type": "text", "id": "secondary_btn_text", "label": "Secondary Button Text", "default": "Why women love it →" },
+    { "type": "url", "id": "secondary_btn_link", "label": "Secondary Button Link" },
+
+    {
+      "type": "range",
+      "id": "rating",
+      "label": "Stars",
+      "min": 1,
+      "max": 5,
+      "step": 0.1,
+      "default": 5
+    },
+    { "type": "text", "id": "rating_text", "label": "Rating Text", "default": "Loved by 24,000+ women" }
+  ]
+}
+{% endschema %}

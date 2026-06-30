@@ -1,0 +1,188 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "shapewear-hero",
+      "settings": {}
+    },
+    "cta": {
+      "type": "shapewear-cta",
+      "settings": {}
+    },
+    "benefits": {
+      "type": "shapewear-benefits",
+      "blocks": {
+        "benefit-1": {
+          "type": "benefit",
+          "settings": {
+            "tag": "No visible lines",
+            "heading": "Edges that vanish.",
+            "text": "Bonded, raw-cut hems sit flat against skin so even the most fitted fabrics fall clean."
+          }
+        },
+        "benefit-2": {
+          "type": "benefit",
+          "settings": {
+            "tag": "No visible lines",
+            "heading": "Edges that vanish.",
+            "text": "Bonded, raw-cut hems sit flat against skin so even the most fitted fabrics fall clean."
+          }
+        },
+        "benefit-3": {
+          "type": "benefit",
+          "settings": {
+            "tag": "No visible lines",
+            "heading": "Edges that vanish.",
+            "text": "Bonded, raw-cut hems sit flat against skin so even the most fitted fabrics fall clean."
+          }
+        }
+      },
+      "block_order": [
+        "benefit-1",
+        "benefit-2",
+        "benefit-3"
+      ],
+      "settings": {}
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "description",
+        "share"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_size": "small",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "gallery_layout": "thumbnail",
+        "mobile_thumbnails": "show",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 12
+      }
+    },
+    "reviews": {
+      "type": "shapewear-reviews",
+      "blocks": {
+        "review-1": {
+          "type": "review",
+          "settings": {
+            "star_rating": 5,
+            "title": "Finally — shapewear I forget I'm wearing.",
+            "review": "I wore it under a silk slip dress to a wedding and danced for four hours. No rolling, no marks, no regrets. Already ordered a second.",
+            "name": "Maya R.",
+            "badge": "VERIFIED BUYER"
+          }
+        },
+        "review-2": {
+          "type": "review",
+          "settings": {
+            "star_rating": 5,
+            "title": "Finally — shapewear I forget I'm wearing.",
+            "review": "I've tried every brand. This is the first one that actually breathes. The midsection control is real but it doesn't feel like armor.",
+            "name": "Maya R.",
+            "badge": "VERIFIED BUYER"
+          }
+        },
+        "review-3": {
+          "type": "review",
+          "settings": {
+            "star_rating": 5,
+            "title": "Finally — shapewear I forget I'm wearing.",
+            "review": "No visible edges, even under a fitted knit dress. The nude shade matches my skin almost perfectly. Worth every dollar.",
+            "name": "Maya R.",
+            "badge": "VERIFIED BUYER"
+          }
+        },
+        "review-4": {
+          "type": "review",
+          "settings": {
+            "star_rating": 5,
+            "title": "Finally — shapewear I forget I'm wearing.",
+            "review": "I bought it for one event and now I wear it twice a week. Comfortable enough for a full workday, polished enough for date night.",
+            "name": "Maya R.",
+            "badge": "VERIFIED BUYER"
+          }
+        }
+      },
+      "block_order": [
+        "review-1",
+        "review-2",
+        "review-3",
+        "review-4"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "main",
+    "benefits",
+    "reviews",
+    "cta"
+  ]
+}
